@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerLaunch | Learn. Build. Get Placed.</title>
+<style>
+:root{--blue:#2878e8;--blue2:#eaf3ff;--navy:#142744;--muted:#718096;--line:#e7edf5;--bg:#f6f9fd;--white:#fff;--green:#15966b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+.app{display:flex;min-height:100vh}.sidebar{width:248px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 26px;font-size:21px;font-weight:800}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2878e8,#68b8ff);display:grid;place-items:center;color:#fff;font-weight:900}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#9aa8bb;font-weight:800;padding:15px 12px 8px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#607089;font-size:13px;font-weight:650;cursor:pointer;margin:2px 0}.nav button:hover,.nav button.active{background:var(--blue2);color:var(--blue)}
+.main{margin-left:248px;width:calc(100% - 248px);padding:24px 34px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.crumb{font-size:13px;color:var(--muted)}.profile{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#dcecff;color:var(--blue);display:grid;place-items:center}
+.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;gap:18px;align-items:center;background:linear-gradient(110deg,#e9f3ff,#f8fbff);border:1px solid #dceaff;border-radius:18px;padding:25px 28px;margin-bottom:22px}.welcome h1{font-size:25px;margin:0 0 8px}.welcome p{margin:0;color:#667992;font-size:13px}.welcome .tag{font-size:12px;color:#2878e8;font-weight:750;background:white;padding:9px 13px;border-radius:20px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin:9px 0 4px}.stat span{font-size:11px;color:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.course{padding:17px}.course-icon{width:39px;height:39px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;font-size:19px;margin-bottom:13px}.course h3{font-size:15px;margin:0 0 7px}.course p{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px;margin:0 0 13px}.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}.bar{height:6px;background:#edf1f7;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.item:last-child{border:0}.item b{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.pill{font-size:10px;padding:6px 9px;border-radius:20px;background:#eef5ff;color:#2878e8;white-space:nowrap}
+button.primary{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{border:1px solid #dbe6f4;border-radius:9px;padding:9px 13px;background:white;color:#2878e8;font-weight:700;cursor:pointer}
+.panel-title{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.field-card{cursor:pointer;transition:.15s}.field-card:hover{border-color:#9bc4ff;transform:translateY(-2px)}.field-card h3{margin:8px 0;font-size:15px}.field-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:#8290a4;font-size:10px;letter-spacing:.7px}
+.search{width:100%;max-width:340px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:13px;margin:10px 0 15px}
+.detail{background:#f7faff;border:1px solid #dfeeff;padding:13px;border-radius:10px;margin:9px 0;font-size:12px;line-height:1.6}
+.mobile-menu{display:none}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:20px}.grid{grid-template-columns:repeat(2,1fr)}.cards,.field-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px}.topbar{margin-bottom:17px}.welcome{padding:19px;display:block}.welcome .tag{display:inline-block;margin-top:14px}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.cards,.field-grid,.two{grid-template-columns:1fr}.mobile-menu{display:inline-block}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">C</div>CareerLaunch</div>
+ <div class="nav-label">LEARNING SPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+  <button data-page="roadmaps">⌁ &nbsp; Career Roadmaps</button>
+  <button data-page="domains">◈ &nbsp; Explore Domains</button>
+  <button data-page="projects">▣ &nbsp; Projects</button>
+  <button data-page="implementation">⌘ &nbsp; Implementation</button>
+  <div class="nav-label">PLACEMENT PREPARATION</div>
+  <button data-page="coding">⌨ &nbsp; Coding Practice</button>
+  <button data-page="aptitude">∑ &nbsp; Aptitude Tests</button>
+  <button data-page="interviews">✧ &nbsp; Interview Questions</button>
+  <div class="nav-label">MY SPACE</div>
+  <button data-page="progress">◷ &nbsp; Progress Tracker</button>
+ </nav>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb"><span class="mobile-menu">☰ &nbsp;</span>Learning platform / <b id="crumb">Dashboard</b></div><div class="profile"><div class="avatar">S</div><span>Student</span></div></div>
+
+<section class="page active" id="dashboard">
+ <div class="welcome"><div><h1>Build skills. Build projects. Get placed. 🚀</h1><p>Your learning journey starts here. Make consistent progress, one concept at a time.</p></div><span class="tag">YOUR CAREER, YOUR LAUNCHPAD</span></div>
+ <div class="grid">
+  <div class="stat"><small>Learning domains</small><strong>6</strong><span>Explore your interests</span></div>
+  <div class="stat"><small>Project pathways</small><strong>30+</strong><span>Beginner to advanced</span></div>
+  <div class="stat"><small>Learning progress</small><strong>0%</strong><span>Start your first roadmap</span></div>
+  <div class="stat"><small>Interview practice</small><strong>100+</strong><span>Questions to explore</span></div>
+ </div>
+ <div class="section-head"><div><h2>Continue your learning</h2><p>Choose a track and keep moving forward.</p></div><button class="secondary" onclick="go('roadmaps')">View roadmaps →</button></div>
+ <div class="cards">
+  <div class="card course"><div class="course-icon">☕</div><h3>Java Development</h3><p>Core Java, OOP, collections, JDBC and Spring Boot.</p><div class="meta"><span>Beginner → Advanced</span><span>0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+  <div class="card course"><div class="course-icon">🐍</div><h3>Python Development</h3><p>Python fundamentals, problem solving and useful libraries.</p><div class="meta"><span>Beginner → Advanced</span><span>0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+  <div class="card course"><div class="course-icon">🧠</div><h3>AI & Machine Learning</h3><p>Data foundations, ML concepts, models and applications.</p><div class="meta"><span>Beginner → Advanced</span><span>0%</span></div><div class="bar"><i style="width:0%"></i></div></div>
+ </div>
+ <div class="section-head"><div><h2>Your placement preparation</h2><p>Practice the skills employers commonly assess.</p></div></div>
+ <div class="two">
+  <div class="card"><h3 style="font-size:14px;margin-top:0">Today's recommended tasks</h3><div class="list">
+   <div class="item"><div><b>Revise one programming concept</b><small>Java / Python fundamentals</small></div><span class="pill">Learning</span></div>
+   <div class="item"><div><b>Solve 3 coding problems</b><small>Build logical thinking</small></div><span class="pill">Practice</span></div>
+   <div class="item"><div><b>Attempt 5 aptitude questions</b><small>Quantitative aptitude</small></div><span class="pill">Test</span></div>
+  </div></div>
+  <div class="card"><h3 style="font-size:14px;margin-top:0">Quick access</h3><div class="list">
+   <div class="item"><b>Explore technical domains</b><button class="secondary" onclick="go('domains')">Open</button></div>
+   <div class="item"><b>Browse projects</b><button class="secondary" onclick="go('projects')">Open</button></div>
+   <div class="item"><b>Interview preparation</b><button class="secondary" onclick="go('interviews')">Open</button></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="page" id="roadmaps">
+ <h1 class="panel-title">Career Roadmaps</h1><p class="sub">Follow a structured path from fundamentals to job-ready skills.</p>
+ <div class="cards">
+  <div class="card"><h3>Java Developer</h3><div class="detail">1. Java basics & syntax<br>2. OOP and exception handling<br>3. Collections and DSA<br>4. SQL, JDBC and database concepts<br>5. Spring Boot and REST APIs<br>6. Build projects and prepare for interviews</div><button class="primary" onclick="go('projects')">Explore projects</button></div>
+  <div class="card"><h3>Python Developer</h3><div class="detail">1. Python syntax and data types<br>2. Functions, modules and OOP<br>3. File handling and libraries<br>4. SQL and APIs<br>5. Automation and practical projects<br>6. Interview preparation</div><button class="primary" onclick="go('projects')">Explore projects</button></div>
+  <div class="card"><h3>AI / ML Engineer</h3><div class="detail">1. Python programming<br>2. NumPy and Pandas<br>3. Statistics and data analysis<br>4. Machine learning algorithms<br>5. Model evaluation and deployment<br>6. Portfolio projects</div><button class="primary" onclick="go('projects')">Explore projects</button></div>
+  <div class="card"><h3>VLSI Engineer</h3><div class="detail">1. Digital electronics<br>2. CMOS fundamentals<br>3. Verilog HDL<br>4. RTL design and simulation<br>5. Verification and synthesis concepts<br>6. Design projects and interview practice</div><button class="primary" onclick="go('projects')">Explore projects</button></div>
+  <div class="card"><h3>DSA & Problem Solving</h3><div class="detail">1. Complexity and basic maths<br>2. Arrays and strings<br>3. Searching and sorting<br>4. Linked lists, stacks and queues<br>5. Trees, graphs and hashing<br>6. Practice timed problems</div><button class="primary" onclick="go('coding')">Start practice</button></div>
+  <div class="card"><h3>SQL / Database</h3><div class="detail">1. Database fundamentals<br>2. SELECT and filtering<br>3. Joins and subqueries<br>4. Grouping and functions<br>5. Normalization and transactions<br>6. Query practice and projects</div><button class="primary" onclick="go('coding')">Start practice</button></div>
+ </div>
+</section>
+
+<section class="page" id="domains">
+ <h1 class="panel-title">Explore Technical Domains</h1><p class="sub">Choose a field to discover what to learn, where it is used and how to practise.</p>
+ <div class="field-grid">
+  <div class="card field-card" onclick="showDomain('Java Development','Backend services, enterprise applications, Android-related ecosystems and large-scale systems.')"><div class="course-icon">☕</div><h3>Java Development</h3><p>Core Java · OOP · DSA · Spring Boot · APIs</p></div>
+  <div class="card field-card" onclick="showDomain('Python Development','Automation, scripting, backend services, data analysis and AI/ML workflows.')"><div class="course-icon">🐍</div><h3>Python Development</h3><p>Python · OOP · Libraries · APIs · Automation</p></div>
+  <div class="card field-card" onclick="showDomain('DSA','Problem-solving foundations used in coding interviews and efficient software development.')"><div class="course-icon">🧩</div><h3>Data Structures & Algorithms</h3><p>Arrays · Strings · Trees · Graphs · Algorithms</p></div>
+  <div class="card field-card" onclick="showDomain('SQL & Databases','Used to store, retrieve, update and manage data in websites, apps and enterprise systems.')"><div class="course-icon">🗄️</div><h3>SQL & Databases</h3><p>Queries · Joins · Design · Transactions</p></div>
+  <div class="card field-card" onclick="showDomain('AI & Machine Learning','Used in prediction, recommendations, image and speech processing, automation and intelligent applications.')"><div class="course-icon">🧠</div><h3>AI & Machine Learning</h3><p>Python · Data · Statistics · ML · Evaluation</p></div>
+  <div class="card field-card" onclick="showDomain('VLSI','Used to design and verify integrated circuits, processors, memory and digital hardware.')"><div class="course-icon">◩</div><h3>VLSI</h3><p>Digital design · Verilog · RTL · Verification</p></div>
+ </div><div id="domain-detail" class="card" style="display:none;margin-top:16px"></div>
+</section>
+
+<section class="page" id="projects">
+ <h1 class="panel-title">Project Library</h1><p class="sub">A staged project journey. Each domain will contain at least five guided projects, from beginner to advanced.</p>
+ <input class="search" id="projectSearch" placeholder="Search projects..." oninput="filterProjects()">
+ <div class="cards" id="projectCards">
+  <div class="card project"><span class="pill">Beginner · Java</span><h3>Student Grade Calculator</h3><p class="sub">Practise variables, conditions, loops and methods.</p><div class="detail"><b>Build:</b> Enter marks, calculate totals, percentage and grade.</div></div>
+  <div class="card project"><span class="pill">Beginner · Python</span><h3>Personal Expense Tracker</h3><p class="sub">Practise lists, dictionaries, functions and file handling.</p><div class="detail"><b>Build:</b> Record expenses and display category-wise totals.</div></div>
+  <div class="card project"><span class="pill">Intermediate · SQL</span><h3>Library Management Database</h3><p class="sub">Practise table design, joins and constraints.</p><div class="detail"><b>Build:</b> Track books, members, issue and return records.</div></div>
+  <div class="card project"><span class="pill">Intermediate · Web</span><h3>Placement Preparation Portal</h3><p class="sub">Practise frontend, backend and database integration.</p><div class="detail"><b>Build:</b> Student accounts, learning resources and progress.</div></div>
+  <div class="card project"><span class="pill">Advanced · AI/ML</span><h3>Student Performance Predictor</h3><p class="sub">Practise data cleaning, model training and evaluation.</p><div class="detail"><b>Build:</b> Explore factors associated with academic outcomes.</div></div>
+  <div class="card project"><span class="pill">Advanced · VLSI</span><h3>Verilog-Based ALU Design</h3><p class="sub">Practise RTL design, simulation and verification.</p><div class="detail"><b>Build:</b> Design and test a simple arithmetic logic unit.</div></div>
+ </div>
+</section>
+
+<section class="page" id="implementation">
+ <h1 class="panel-title">Implementation: Where are these skills used?</h1><p class="sub">Connect every topic you learn to real engineering and industry applications.</p>
+ <div class="card"><table class="table"><thead><tr><th>DOMAIN / SKILL</th><th>WHERE IT IS USED</th><th>EXAMPLE</th></tr></thead><tbody>
+ <tr><td><b>Java</b></td><td>Backend and enterprise software</td><td>Banking platforms, business applications</td></tr>
+ <tr><td><b>Python</b></td><td>Automation, data and backend</td><td>File automation, data processing</td></tr>
+ <tr><td><b>DSA</b></td><td>Efficient software and interviews</td><td>Search, scheduling, route algorithms</td></tr>
+ <tr><td><b>SQL</b></td><td>Data storage and retrieval</td><td>Student, banking and inventory databases</td></tr>
+ <tr><td><b>AI / ML</b></td><td>Prediction and intelligent systems</td><td>Recommendations, image classification</td></tr>
+ <tr><td><b>VLSI</b></td><td>Chip and digital hardware design</td><td>Processors, controllers, memory circuits</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="page" id="coding">
+ <h1 class="panel-title">Coding Practice</h1><p class="sub">Start with a question, write your solution in your preferred language, then check it.</p>
+ <div class="card"><span class="pill">Beginner · Java / Python</span><h3>Find the largest of three numbers</h3><p style="font-size:13px;color:#718096">Write a program that accepts three numbers and prints the largest value.</p><div class="detail">Example input: 12, 35, 21<br>Expected output: 35</div><textarea id="answer" placeholder="Write or paste your solution here..." style="width:100%;min-height:130px;border:1px solid #dce5f0;border-radius:10px;padding:12px;font:13px monospace"></textarea><p><button class="primary" onclick="document.getElementById('hint').style.display='block'">Show hint</button></p><div id="hint" class="detail" style="display:none">Compare the first number with the other two. Then compare the second and third numbers if needed.</div><p style="font-size:11px;color:#8996a8">Prototype note: code execution and automatic judging will be connected in a later backend stage.</p></div>
+</section>
+
+<section class="page" id="aptitude">
+ <h1 class="panel-title">Aptitude Practice</h1><p class="sub">A sample timed-style question. Full timed tests and scoring will be added with the application backend.</p>
+ <div class="card"><span class="pill">Quantitative aptitude · Sample</span><h3>A shopkeeper buys 5 notebooks for ₹80 each. What is the total cost?</h3><div id="apt-options" style="display:grid;gap:9px;margin:15px 0"><button class="secondary" onclick="checkApt(this,false)">A. ₹350</button><button class="secondary" onclick="checkApt(this,true)">B. ₹400</button><button class="secondary" onclick="checkApt(this,false)">C. ₹450</button><button class="secondary" onclick="checkApt(this,false)">D. ₹500</button></div><div id="apt-result" class="detail" style="display:none"></div></div>
+</section>
+
+<section class="page" id="interviews">
+ <h1 class="panel-title">Interview Preparation</h1><p class="sub">Explore commonly asked questions by topic. Question banks can later be expanded company-wise.</p>
+ <input class="search" id="questionSearch" placeholder="Search interview questions..." oninput="filterQuestions()">
+ <div class="card" id="questions">
+  <div class="item"><div><b>Java: What is the difference between JDK, JRE and JVM?</b><small>Fundamentals · Java</small></div><button class="secondary" onclick="toggleAnswer(this,'JDK is used to develop Java programs. JRE provides the environment to run them. JVM executes Java bytecode.')">View answer</button></div>
+  <div class="item"><div><b>Python: What is the difference between a list and a tuple?</b><small>Fundamentals · Python</small></div><button class="secondary" onclick="toggleAnswer(this,'A list is mutable, so its contents can be changed. A tuple is immutable after it is created.')">View answer</button></div>
+  <div class="item"><div><b>DSA: What is time complexity?</b><small>Fundamentals · DSA</small></div><button class="secondary" onclick="toggleAnswer(this,'Time complexity describes how an algorithm’s running time grows as the input size increases.')">View answer</button></div>
+  <div class="item"><div><b>SQL: What is the difference between WHERE and HAVING?</b><small>Practical · SQL</small><button class="secondary" onclick="toggleAnswer(this,'WHERE filters rows before grouping. HAVING filters groups after GROUP BY.')">View answer</button></div>
+  <div class="item"><div><b>AI/ML: What is overfitting?</b><small>Fundamentals · AI/ML</small><button class="secondary" onclick="toggleAnswer(this,'Overfitting happens when a model learns the training data too closely and performs poorly on new, unseen data.')">View answer</button></div>
+  <div class="item"><div><b>VLSI: What is the purpose of Verilog?</b><small>Fundamentals · VLSI</small><button class="secondary" onclick="toggleAnswer(this,'Verilog is a hardware description language used to model, design and verify digital circuits.')">View answer</button></div>
+ </div>
+</section>
+
+<section class="page" id="progress">
+ <h1 class="panel-title">Progress Tracker</h1><p class="sub">Keep track of topics completed, projects attempted and practice sessions.</p>
+ <div class="grid"><div class="stat"><small>Topics completed</small><strong>0</strong><span>Ready when you are</span></div><div class="stat"><small>Projects completed</small><strong>0</strong><span>Build your portfolio</span></div><div class="stat"><small>Coding questions</small><strong>0</strong><span>Practise consistently</span></div><div class="stat"><small>Tests attempted</small><strong>0</strong><span>Check your readiness</span></div></div>
+ <div class="card"><h3>Learning checklist</h3><label style="display:block;padding:12px 0"><input type="checkbox"> Complete one Java fundamentals topic</label><label style="display:block;padding:12px 0"><input type="checkbox"> Solve one DSA problem</label><label style="display:block;padding:12px 0"><input type="checkbox"> Revise five SQL questions</label><label style="display:block;padding:12px 0"><input type="checkbox"> Explore one project idea</label><p style="font-size:11px;color:#8996a8">This prototype checklist is local to this page; account-based progress saving needs the database.</p></div>
+</section>
+
+
+<footer style="margin-top:30px;color:#9aa7b8;font-size:11px;text-align:center">CareerLaunch · Learn. Build. Get Placed. · Front-end prototype</footer>
+</main></div>
+<script>
+function go(id) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.add('active');
+    document.querySelectorAll('.nav button').forEach(button => {
+        button.classList.toggle('active', button.dataset.page === id);
+    });
+    const navButton = document.querySelector('[data-page="' + id + '"]');
+    document.getElementById('crumb').textContent = navButton ? navButton.textContent.trim() : 'CareerLaunch';
+    window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function showDomain(name, desc) {
+    const el = document.getElementById('domain-detail');
+    el.style.display = 'block';
+    el.innerHTML = `
+        <h3>${name}</h3>
+        <p style="font-size:13px;color:#718096">${desc}</p>
+        <p style="font-size:12px">Learning path: Fundamentals → Core concepts → Guided practice → Projects → Interview preparation.</p>
+        <button class="primary" id="roadmapBtn">View roadmap</button>
+    `;
+    document.getElementById('roadmapBtn').addEventListener('click', () => go('roadmaps'));
+    el.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function filterProjects(){let q=document.getElementById('projectSearch').value.toLowerCase();document.querySelectorAll('.project').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)?'block':'none')}
+function filterQuestions(){let q=document.getElementById('questionSearch').value.toLowerCase();document.querySelectorAll('#questions .item').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)?'flex':'none')}
+function toggleAnswer(btn,answer){let old=btn.parentElement.querySelector('.answer');if(old){old.remove();btn.textContent='View answer';return}let d=document.createElement('div');d.className='detail answer';d.textContent=answer;btn.parentElement.after(d);btn.textContent='Hide answer'}
+function checkApt(btn,correct){document.getElementById('apt-result').style.display='block';document.getElementById('apt-result').textContent=correct?'Correct! 5 × ₹80 = ₹400.':'Not quite. Multiply 5 by ₹80. Try again!'}
+</script>
+</body></html>
